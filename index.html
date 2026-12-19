@@ -9409,7 +9409,7 @@ html,body,.level-sheet-form{width:100%!important;max-width:none!important;margin
   <div class="ppr-wrap">
     <div class="ppr-intro"><b>🔓 PDF Password Remover</b><br>जिस PDF का सही password आपको पता है, उसका password हटाकर नई unlocked PDF बनाएं। आपकी PDF कहीं upload नहीं होगी।</div>
     <div class="ppr-card">
-      <label id="pprDrop" class="ppr-drop" for="pprFile" role="button" tabindex="0" aria-label="Choose PDF file" style="display:block" data-bound="1">
+      <label id="pprDrop" class="ppr-drop" for="pprFile" role="button" tabindex="0" aria-label="Choose PDF file" style="display:block">
         <div class="ppr-icon">📄</div>
         <div class="ppr-title">PDF चुनें</div>
         <div class="ppr-sub">यहाँ tap करें और password-protected PDF चुनें</div>
@@ -10638,6 +10638,7 @@ body.day .sound-toggle{
 <div class="toolGroup">
   <div class="toolGroupTitle"><span class="groupIcon">🏗️</span><span class="groupWords"><b>Quantity &amp; Construction Work</b><small>Quantity Calculation Tools for Construction</small></span></div>
   <nav class="nav">
+    <button onclick="show('sariyaWeight')"><span class="toolIcon vcRealToolIcon" aria-hidden="true">⚖️</span><span class="toolLabel">Sariya Weight Calculator</span></button>
     <button onclick="show('earthwork')"><span class="toolIcon vcRealToolIcon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 40h33l8 8H17z" fill="#e7a90d"></path><rect x="12" y="27" width="27" height="14" rx="2" fill="#ffc928"></rect><path d="M13 27l8-10 18 10z" fill="#8d6e63"></path><circle cx="20" cy="50" r="6" fill="#263238"></circle><circle cx="46" cy="50" r="6" fill="#263238"></circle><circle cx="20" cy="50" r="2" fill="#cfd8dc"></circle><circle cx="46" cy="50" r="2" fill="#cfd8dc"></circle></svg></span><span class="toolLabel">Soil Cut / Fill Quantity</span></button>
     <button onclick="show('gsbQty')"><span class="toolIcon vcRealToolIcon" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="49" rx="25" ry="7" fill="#cab9a8"></ellipse><circle cx="18" cy="39" r="8" fill="#85888b"></circle><circle cx="31" cy="34" r="10" fill="#abadb0"></circle><circle cx="46" cy="40" r="8" fill="#707376"></circle><circle cx="29" cy="46" r="7" fill="#66696c"></circle><circle cx="41" cy="48" r="6" fill="#989b9e"></circle></svg></span><span class="toolLabel">GSB Quantity</span></button>
     <button onclick="show('material')"><span class="toolIcon vcRealToolIcon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M13 49h38l-6-27H19z" fill="#b0bec5" stroke="#546e7a" stroke-width="2"></path><path d="M19 22h26" stroke="#78909c" stroke-width="5"></path><path d="M23 16h18l4 6H19z" fill="#f57c00"></path><circle cx="17" cy="52" r="5" fill="#37474f"></circle><circle cx="47" cy="52" r="5" fill="#37474f"></circle></svg></span><span class="toolLabel">Concrete Calculator</span></button>
@@ -10802,6 +10803,49 @@ body.tool-open .vcPrivacyFooter{display:none!important}
     </div>
   </div>
 </div>
+
+
+<section id="sariyaWeight" class="card hidden">
+  <div class="vcToolFullHeader"><button type="button" class="vcToolFullBack" onclick="navBack()" aria-label="Back">←</button><strong>Sariya Weight Calculator</strong></div>
+  <h2>सरिया का वजन निकालें</h2>
+  <div class="row">
+    <label for="swDia">सरिया का Diameter (mm)</label>
+    <select id="swDia" onchange="swCalculate()">
+      <option value="6">6 mm</option><option value="8">8 mm</option><option value="10">10 mm</option>
+      <option value="12" selected>12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option>
+      <option value="25">25 mm</option><option value="28">28 mm</option><option value="32">32 mm</option>
+      <option value="custom">Other / अपना Dia डालें</option>
+    </select>
+  </div>
+  <div class="row" id="swCustomWrap" style="display:none">
+    <label for="swCustomDia">अपना Diameter (mm)</label>
+    <input id="swCustomDia" type="number" min="0" step="any" placeholder="जैसे 14" oninput="swCalculate()">
+  </div>
+  <div class="row">
+    <label for="swLength">एक सरिया की लंबाई (मीटर)</label>
+    <input id="swLength" type="number" min="0" step="any" inputmode="decimal" placeholder="जैसे 12" oninput="swCalculate()">
+  </div>
+  <div class="row">
+    <label for="swQty">सरिया की संख्या (Nos.)</label>
+    <input id="swQty" type="number" min="1" step="1" value="1" inputmode="numeric" oninput="swCalculate()">
+  </div>
+  <div class="note">सूत्र: (Diameter × Diameter ÷ 162) × कुल लंबाई। कुल लंबाई = एक सरिया की लंबाई × संख्या।</div>
+  <div class="result" style="margin-top:12px">
+    <div class="rtitle">कुल सरिया का वजन</div>
+    <div class="answer" id="swTotalKg">0.00 kg</div>
+    <div id="swTon" style="font-size:18px;margin-top:8px">0.000 tonne</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+    <div style="background:#eef3f9;border-radius:16px;padding:14px;text-align:center">
+      <div style="font-size:14px;color:#64748b">एक मीटर का वजन</div><b id="swPerM">0.000 kg</b>
+    </div>
+    <div style="background:#eef3f9;border-radius:16px;padding:14px;text-align:center">
+      <div style="font-size:14px;color:#64748b">कुल लंबाई</div><b id="swTotalM">0.00 m</b>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">नोट: यह मानक अनुमानित वजन है। वास्तविक वजन सरिया के निर्माता और माप के अनुसार थोड़ा अलग हो सकता है।</div>
+  <button class="clear" type="button" onclick="swClear()">Clear</button>
+</section>
 
 </main>
 
@@ -20905,7 +20949,7 @@ window.addEventListener('resize',cvScalePreview);if(document.readyState==='loadi
   // FINAL migration version.
   // आगे HTML/tool updates के लिए इसे बदलने की जरूरत नहीं है.
   // Older installed APKs expect this compatibility token: VC_APP_VERSION='1.1.77'
-  var VC_APP_VERSION='1.1.118';
+  var VC_APP_VERSION='1.1.117';
 
   var VC_FILE_API='https://api.github.com/repos/javavp91-gif/Virendra-Calculator/contents/index.html?ref=main';
   var VC_HTML_URL='https://raw.githubusercontent.com/javavp91-gif/Virendra-Calculator/main/index.html';
@@ -27325,4 +27369,33 @@ body.vc-android-native.tool-open main.wrap > section#autoLevelSheet.card:not(#ba
 <!-- Cloudflare Web Analytics: existing site token -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b71cd92b597d42e5bb31c65cd0c23f2c"}'></script>
 <!-- End Cloudflare Web Analytics -->
+
+<script id="vcSariyaWeightTool">
+(function(){
+  function val(id){return Number(document.getElementById(id).value)||0;}
+  window.swCalculate=function(){
+    var diaSelect=document.getElementById('swDia');
+    var customWrap=document.getElementById('swCustomWrap');
+    customWrap.style.display=diaSelect.value==='custom'?'block':'none';
+    var d=diaSelect.value==='custom'?val('swCustomDia'):Number(diaSelect.value);
+    var length=val('swLength'), qty=val('swQty');
+    var perM=d>0?(d*d/162):0, totalM=length>0&&qty>0?length*qty:0;
+    var kg=perM*totalM;
+    document.getElementById('swPerM').textContent=perM.toFixed(3)+' kg';
+    document.getElementById('swTotalM').textContent=totalM.toFixed(2)+' m';
+    document.getElementById('swTotalKg').textContent=kg.toFixed(2)+' kg';
+    document.getElementById('swTon').textContent=(kg/1000).toFixed(3)+' tonne';
+  };
+  window.swClear=function(){
+    document.getElementById('swDia').value='12';
+    document.getElementById('swCustomDia').value='';
+    document.getElementById('swLength').value='';
+    document.getElementById('swQty').value='1';
+    window.swCalculate();
+  };
+  document.addEventListener('DOMContentLoaded',window.swCalculate);
+  window.swCalculate();
+})();
+</script>
+
 </body></html>
