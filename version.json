@@ -1,4 +1,4 @@
 {
-  "version": "1.1.117",
-  "notes": "Automatic content updates; native APK auto-download with Android install confirmation."
+  "version": "1.1.118",
+  "notes": "Automatic content update: index.html changed, so the app will fetch the latest website content on next launch."
 }
